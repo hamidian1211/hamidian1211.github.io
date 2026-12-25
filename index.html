@@ -178,6 +178,46 @@
   .reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
   .reveal.is-in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+
+  /* phones */
+  .strip__name, .menu-btn { display: none; }
+  .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  body { overflow-wrap: break-word; }
+  @media (max-width: 860px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 760px) {
+    html { scroll-behavior: auto; scroll-padding-top: 64px; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .wrap { padding: 0 16px; }
+    section.block { padding: 48px 16px 0; }
+    .strip__inner { height: 56px; padding: 0 16px; justify-content: space-between; }
+    .strip__name { display: block; color: var(--ink); font-weight: 700; font-size: 18px; text-decoration: none; }
+    .menu-btn { display: block; font: inherit; font-size: 15px; font-weight: 600; color: var(--ink); background: #eef0fa; border: 0; border-radius: 999px; padding: 9px 18px; cursor: pointer; }
+    .strip nav { display: none; position: absolute; top: 56px; left: 0; right: 0; overflow: visible; background: #fff; padding: 8px 16px 16px; border-bottom: 1px solid var(--line); box-shadow: 0 12px 20px rgba(30, 24, 102, 0.12); }
+    .strip.is-open nav { display: block; }
+    .strip ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+    .strip nav a { display: block; padding: 11px 0; font-size: 16px; }
+    .strip nav li:first-child { padding: 0; border: 0; }
+    .hero { padding-top: 16px; }
+    .hero__card { padding: 24px 20px; gap: 16px; }
+    .hero__photo { width: 132px; height: 132px; border-width: 4px; }
+    .hero__eyebrow { font-size: 12px; margin-bottom: 6px; }
+    .hero h1 { font-size: 30px; margin-bottom: 14px; padding-bottom: 8px; border-bottom-width: 3px; }
+    .hero__lead { font-size: 15px; line-height: 1.6; margin-bottom: 18px; }
+    .pills { gap: 8px; }
+    .stats { gap: 10px; margin-top: 12px; }
+    .stat { padding: 14px; }
+    .stat b { font-size: 22px; }
+    .stat span { display: block; font-size: 13px; line-height: 1.45; }
+    .block__head { margin-bottom: 20px; }
+    .block__head h2 { font-size: 25px; }
+    .grid { gap: 12px; }
+    .card, .job { padding: 18px 16px; }
+    .job { margin-bottom: 12px; }
+    .card h3, .job h3 { font-size: 18px; }
+    .card, .job { font-size: 15px; }
+    .contact { padding: 28px 16px; }
+    footer { padding: 32px 16px; }
+  }
 </style>
 </head>
 <body>
@@ -185,7 +225,9 @@
 
 <header class="strip">
   <div class="strip__inner">
-    <nav aria-label="Sections">
+    <a class="strip__name" href="#main">Hami Dian</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Sections">
       <ul>
         <li><a href="#main" class="is-active">Home</a></li>
         <li><a href="#focus">What I Do</a></li>
@@ -545,6 +587,15 @@
       .filter(Boolean);
 
     var bar = document.querySelector('.strip nav');
+    var strip = document.querySelector('.strip');
+    var btn = document.querySelector('.menu-btn');
+    function toggleMenu(open) {
+      strip.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? 'Close' : 'Menu';
+    }
+    btn.addEventListener('click', function () { toggleMenu(!strip.classList.contains('is-open')); });
+    links.forEach(function (a) { a.addEventListener('click', function () { toggleMenu(false); }); });
     var activeId = null;
     function setActive(id) {
       if (id === activeId) { return; }
