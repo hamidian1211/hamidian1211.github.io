@@ -544,14 +544,20 @@
       .map(function (id) { return document.getElementById(id); })
       .filter(Boolean);
 
+    var bar = document.querySelector('.strip nav');
+    var activeId = null;
     function setActive(id) {
+      if (id === activeId) { return; }
+      activeId = id;
       links.forEach(function (a) { a.classList.remove('is-active'); a.removeAttribute('aria-current'); });
       var a = map[id];
       if (a) {
         a.classList.add('is-active');
         a.setAttribute('aria-current', 'true');
-        if (a.scrollIntoView && window.innerWidth < 760) {
-          a.scrollIntoView({ block: 'nearest', inline: 'center' });
+        if (bar && bar.scrollWidth > bar.clientWidth) {
+          var ar = a.getBoundingClientRect();
+          var br = bar.getBoundingClientRect();
+          bar.scrollLeft += (ar.left + ar.width / 2) - (br.left + br.width / 2);
         }
       }
     }
