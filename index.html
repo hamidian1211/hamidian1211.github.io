@@ -179,6 +179,13 @@
   .reveal.is-in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
 
+  /* project pictures */
+  .shots { display: grid; gap: 10px; margin: 0 0 16px; }
+  .shots--2 { grid-template-columns: 1fr 1fr; }
+  .shots img { display: block; width: 100%; height: 230px; object-fit: cover; border-radius: 12px; background: #eef0fa; }
+  .shots--tall img { height: 300px; }
+  @media (max-width: 760px) { .shots img { height: 190px; } .shots--tall img { height: 230px; } .shots--2 img { height: 150px; } }
+
   /* phones */
   .strip__name, .menu-btn { display: none; }
   .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -361,6 +368,23 @@
     </article>
 
     <article class="job reveal">
+      <div class="job__top">
+        <div>
+          <h3>Product Launch and E-commerce Operations</h3>
+          <p class="job__org">Amazon FBA and FBM · Self-employed</p>
+        </div>
+        <div class="job__meta">Dec 2020 - Dec 2022<br>Austin, TX · Remote</div>
+      </div>
+      <p class="job__desc">Ran my own private-label brand on Amazon, with an office organizer as the product.</p>
+      <ul>
+        <li>Used Helium 10 to study competing products and demand in the category.</li>
+        <li>Vetted suppliers on Alibaba, chose a manufacturer in China, placed the production orders, and coordinated shipments into Amazon's U.S. warehouses.</li>
+        <li>Designed the product and its listing (main images, product video, and copy) and the marketing campaigns.</li>
+        <li>Set prices against unit cost and Amazon fees, and managed replenishment.</li>
+      </ul>
+    </article>
+
+    <article class="job reveal">
       <div class="role">
         <div class="job__top">
           <div>
@@ -415,16 +439,31 @@
     </div>
     <div class="grid grid--2">
       <div class="card reveal">
+        <div class="shots"><img src="webots.jpg" alt="Webots simulation of an indoor room with colored boxes, cylinders and a small e-puck robot" width="840" height="462" loading="lazy"></div>
         <span class="tag">M.S. thesis</span>
         <h3>Camera-IMU Fusion for Mobile Robot Localization</h3>
         <p>A localization system for a wheeled robot with no GPS and no prior map. It fuses one onboard camera with a low-cost IMU through EKF-SLAM to estimate position, velocity and attitude.</p>
         <p>No lab dataset had synchronized camera and IMU logs with known ground truth, so I built a Webots digital twin of an e-puck robot and two indoor rooms and generated my own dataset.</p>
       </div>
       <div class="card reveal">
+        <div class="shots shots--2"><img src="feeder-inside.jpg" alt="Feeding machine prototype with the cover off, showing the metal food reservoir, circuit board, motors and delivery arm" width="1083" height="812" loading="lazy"><img src="feeder-closed.jpg" alt="The finished feeding machine prototype in its black housing" width="1083" height="812" loading="lazy"></div>
         <span class="tag">Patent application approved in Iran</span>
         <h3>Automatic Feeding Machine for Cerebral Palsy Patients</h3>
         <p>A device that lets people with cerebral palsy or severe motor impairment eat on their own. The patient triggers each measured dose with a tooth-activated switch, so no hand or arm movement is needed. A cooled reservoir keeps the day's food fresh.</p>
         <p>I designed all six subsystems in SolidWorks, built the electronics around three servo motors and an ATmega163 microcontroller, and took it from concept to a working prototype.</p>
+      </div>
+      <div class="card reveal">
+        <div class="shots shots--tall"><img src="rover.jpg" alt="Six-wheeled aluminum rover climbing concrete steps outdoors" width="1085" height="812" loading="lazy"></div>
+        <span class="tag">Three-person team</span>
+        <h3>Shrimp-Type Six-Wheeled Rover</h3>
+        <p>Our team designed, simulated and built a passive-suspension rover for rough terrain and search-and-rescue. A sprung front fork and side bogies keep all six wheels on the ground over steps and obstacles.</p>
+        <p>I contributed to the SolidWorks model and the MATLAB/Simscape analysis. The rover climbed steps close to one wheel radius and was driven wirelessly from a PC.</p>
+      </div>
+      <div class="card reveal">
+        <div class="shots shots--tall"><img src="learning-tool.jpg" alt="Learning tool page comparing standard, T and scaled score ranges" width="760" height="498" loading="lazy"></div>
+        <span class="tag">Practicum deliverable</span>
+        <h3>Documentation-Review Learning Tool</h3>
+        <p>A single self-contained HTML file I built to deepen my own understanding of disability documentation review: 8 synthetic cases, reference tables for 9+ standardized assessments, and a review practice workflow. Synthetic data only, grounded in published AHEAD guidance.</p>
       </div>
       <div class="card reveal">
         <span class="tag">Published</span>
@@ -432,20 +471,9 @@
         <p>Contributed to the mechanical design, dynamic analysis, fabrication and control of a five-degree-of-freedom surgical robot prototype at the University of Tabriz. Published in the International Journal of Mechatronics, Electrical and Computer Technology.</p>
       </div>
       <div class="card reveal">
-        <span class="tag">Three-person team</span>
-        <h3>Shrimp-Type Six-Wheeled Rover</h3>
-        <p>Our team designed, simulated and built a passive-suspension rover for rough terrain and search-and-rescue. A sprung front fork and side bogies keep all six wheels on the ground over steps and obstacles.</p>
-        <p>I contributed to the SolidWorks model and the MATLAB/Simscape analysis. The rover climbed steps close to one wheel radius and was driven wirelessly from a PC.</p>
-      </div>
-      <div class="card reveal">
         <span class="tag">Self-directed, Saint Louis University</span>
         <h3>Accessible Course Module for Canvas</h3>
         <p>A Canvas module that converts one instructor PDF into several accessible formats, such as audio, captioned video, alternate layouts and translated text, through an AI pipeline. Students use the format they prefer without registering with disability services, and an instructor approval step checks quality.</p>
-      </div>
-      <div class="card reveal">
-        <span class="tag">Practicum deliverable</span>
-        <h3>Documentation-Review Learning Tool</h3>
-        <p>A single self-contained HTML file I built to deepen my own understanding of disability documentation review: 8 synthetic cases, reference tables for 9+ standardized assessments, and a review practice workflow. Synthetic data only, grounded in published AHEAD guidance.</p>
       </div>
     </div>
   </section>
@@ -522,7 +550,7 @@
         <ul class="chips">
           <li>Operations management</li><li>Program delivery</li><li>Team leadership</li><li>OKRs and goal planning</li>
           <li>KPI implementation</li><li>Capacity planning</li><li>Process improvement</li><li>Partnership management</li>
-          <li>Hiring and onboarding</li><li>Performance reviews</li>
+          <li>Hiring and onboarding</li><li>Amazon FBA operations</li><li>Performance reviews</li>
         </ul>
       </div>
       <div class="card reveal">
