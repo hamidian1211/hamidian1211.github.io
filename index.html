@@ -195,8 +195,10 @@
   .figs a:hover { border-color: var(--ink); }
   .figs img { display: block; width: 100%; height: 220px; object-fit: contain; }
   .figs .figs__third img { height: 340px; }
+  .figs .figs__small img { height: 210px; }
+  .figs .figs__tall img { height: 360px; }
   .figs figcaption { font-size: 13px; line-height: 1.45; margin-top: 6px; }
-  @media (max-width: 760px) { .figs figure, .figs .figs__third { grid-column: 1 / -1; } .figs img, .figs .figs__third img { height: auto; } }
+  @media (max-width: 760px) { .figs figure, .figs .figs__third { grid-column: 1 / -1; } .figs img, .figs .figs__third img, .figs .figs__small img, .figs .figs__tall img { height: auto; } }
 
   /* phones */
   .strip__name, .menu-btn { display: none; }
@@ -463,6 +465,23 @@
         <h3>Automatic Feeding Machine for Cerebral Palsy Patients</h3>
         <p>A device that lets people with cerebral palsy or severe motor impairment eat on their own. The patient triggers each measured dose with a tooth-activated switch, so no hand or arm movement is needed. A cooled reservoir keeps the day's food fresh.</p>
         <p>I designed all six subsystems in SolidWorks, built the electronics around three servo motors and an ATmega163 microcontroller, and took it from concept to a working prototype.</p>
+      </div>
+      <div class="card card--wide reveal">
+        <span class="tag">Design and code on GitHub</span>
+        <h3>Feeding Machine: Design, Calculations and Firmware</h3>
+        <p>The SolidWorks design from the patent application, with the pump, arm, spoon, food tank and cooling box. I also wrote AVR firmware for this design, and Python calculations for the dose, the cooling and the spring joint. <a href="https://github.com/hamidian1211/cp-feeding-machine" target="_blank" rel="noopener">Read the report and the code on GitHub</a>.</p>
+        <div class="figs">
+          <figure class="figs__third figs__small"><a href="feeder-body.png" target="_blank" rel="noopener"><img src="feeder-body.png" alt="SolidWorks picture of the closed machine with a lid, a side door and a small control panel" width="585" height="616" loading="lazy"></a><figcaption>The machine with its cover, side door and control panel</figcaption></figure>
+          <figure class="figs__third figs__small"><a href="feeder-arm.png" target="_blank" rel="noopener"><img src="feeder-arm.png" alt="SolidWorks picture of the pump, the two part arm and the spoon on the base plate" width="697" height="466" loading="lazy"></a><figcaption>Pump, folding arm and spoon on the turning base</figcaption></figure>
+          <figure class="figs__third figs__small"><a href="feeder-spoon.png" target="_blank" rel="noopener"><img src="feeder-spoon.png" alt="SolidWorks picture of the spoon, a tube outlet with a small hinged lever above it" width="672" height="420" loading="lazy"></a><figcaption>Spoon with the switch pressed by the teeth</figcaption></figure>
+          <figure class="figs__third figs__small"><a href="feeder-pump.png" target="_blank" rel="noopener"><img src="feeder-pump.png" alt="SolidWorks picture of the pump, a servo motor and a disc with four rollers" width="546" height="409" loading="lazy"></a><figcaption>Roller pump that measures each dose</figcaption></figure>
+          <figure class="figs__third figs__small"><a href="feeder-tank.png" target="_blank" rel="noopener"><img src="feeder-tank.png" alt="SolidWorks picture of the rectangular food tank with its outlet at the bottom" width="577" height="423" loading="lazy"></a><figcaption>Food tank for one day</figcaption></figure>
+          <figure class="figs__third figs__small"><a href="feeder-cooler.png" target="_blank" rel="noopener"><img src="feeder-cooler.png" alt="SolidWorks picture of the cooling box on four legs, with the cooler window on its side" width="528" height="437" loading="lazy"></a><figcaption>Cooling box around the tank</figcaption></figure>
+          <figure><a href="feeder-dose.png" target="_blank" rel="noopener"><img src="feeder-dose.png" alt="Plot of the dose per press against the time of one pump turn for five liquids, from water to puree" width="1050" height="675" loading="lazy"></a><figcaption>Dose of one press against pump speed</figcaption></figure>
+          <figure><a href="feeder-spring-joint.png" target="_blank" rel="noopener"><img src="feeder-spring-joint.png" alt="Two plots: droop and force against spring stiffness, and lip force over time for a rigid arm and three springs" width="1650" height="600" loading="lazy"></a><figcaption>Spring joint: force on the lips when the head moves</figcaption></figure>
+          <figure class="figs__tall"><a href="feeder-cooling.png" target="_blank" rel="noopener"><img src="feeder-cooling.png" alt="Plot of food temperature over 12 hours for three cases, with the cooler power below" width="1050" height="900" loading="lazy"></a><figcaption>Food temperature over 12 hours</figcaption></figure>
+          <figure class="figs__tall"><a href="feeder-firmware-test.png" target="_blank" rel="noopener"><img src="feeder-firmware-test.png" alt="Plots of the machine state, servo angles, pump, doses, LED, fan and cooler over a 65 second test" width="1350" height="1350" loading="lazy"></a><figcaption>Test run of the firmware logic on a PC</figcaption></figure>
+        </div>
       </div>
       <div class="card reveal">
         <div class="shots shots--tall"><img src="rover.jpg" alt="Six-wheeled aluminum rover climbing concrete steps outdoors" width="1085" height="812" loading="lazy"></div>
