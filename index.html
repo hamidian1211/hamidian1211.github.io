@@ -186,6 +186,18 @@
   .shots--tall img { height: 300px; }
   @media (max-width: 760px) { .shots img { height: 190px; } .shots--tall img { height: 230px; } .shots--2 img { height: 150px; } }
 
+  /* drawings and plots */
+  .card--wide { grid-column: 1 / -1; }
+  .figs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+  .figs figure { margin: 0; grid-column: span 3; }
+  .figs .figs__third { grid-column: span 2; }
+  .figs a { display: block; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 8px; }
+  .figs a:hover { border-color: var(--ink); }
+  .figs img { display: block; width: 100%; height: 220px; object-fit: contain; }
+  .figs .figs__third img { height: 340px; }
+  .figs figcaption { font-size: 13px; line-height: 1.45; margin-top: 6px; }
+  @media (max-width: 760px) { .figs figure, .figs .figs__third { grid-column: 1 / -1; } .figs img, .figs .figs__third img { height: auto; } }
+
   /* phones */
   .strip__name, .menu-btn { display: none; }
   .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -464,6 +476,20 @@
         <span class="tag">Practicum deliverable</span>
         <h3>Documentation-Review Learning Tool</h3>
         <p>A single self-contained HTML file I built to deepen my own understanding of disability documentation review: 8 synthetic cases, reference tables for 9+ standardized assessments, and a review practice workflow. Synthetic data only, grounded in published AHEAD guidance.</p>
+      </div>
+      <div class="card card--wide reveal">
+        <span class="tag">Report and code on GitHub</span>
+        <h3>Six-Wheeled Rover: Drawings and Calculations</h3>
+        <p>The force analysis, equations of motion, spring and damper model and motor sizing of the rover. The calculations were first done in Mathematica and MATLAB, and I rewrote them in Python. <a href="https://github.com/hamidian1211/six-wheel-rescue-robot" target="_blank" rel="noopener">Read the report and the code on GitHub</a>.</p>
+        <div class="figs">
+          <figure><a href="robot_side_view.png" target="_blank" rel="noopener"><img src="robot_side_view.png" alt="Side view of the robot with its front arm on a step, showing the shock absorber, bogies, rear arm and fixed tail" width="1350" height="630" loading="lazy"></a><figcaption>Side view of the robot with the front arm on an obstacle</figcaption></figure>
+          <figure><a href="contact_forces_vs_step_angle.png" target="_blank" rel="noopener"><img src="contact_forces_vs_step_angle.png" alt="Two plots of the tangential and normal wheel forces against the step angle, from 0 to 60 degrees" width="1500" height="600" loading="lazy"></a><figcaption>Wheel forces while the front wheel climbs a step</figcaption></figure>
+          <figure><a href="spring_damper_model.png" target="_blank" rel="noopener"><img src="spring_damper_model.png" alt="Two masses, the front arm and the chassis, connected by a spring and a damper" width="1125" height="480" loading="lazy"></a><figcaption>Spring and damper model of the links</figcaption></figure>
+          <figure><a href="motor_sizing.png" target="_blank" rel="noopener"><img src="motor_sizing.png" alt="Two plots: motor torque against lever arm length, and motor power against output speed" width="1500" height="600" loading="lazy"></a><figcaption>Motor sizing: torque and power for one wheel</figcaption></figure>
+          <figure class="figs__third"><a href="wheel_contact_forces.png" target="_blank" rel="noopener"><img src="wheel_contact_forces.png" alt="Drawing of one wheel on a slope with the tangential force T, the normal force N and the contact angle" width="900" height="690" loading="lazy"></a><figcaption>Forces at the contact point of one wheel</figcaption></figure>
+          <figure class="figs__third"><a href="arm_lift_simulation.png" target="_blank" rel="noopener"><img src="arm_lift_simulation.png" alt="Three plots over time: arm torque, arm angle, and chassis position and speed" width="975" height="1200" loading="lazy"></a><figcaption>Simulation of the front arm lifting</figcaption></figure>
+          <figure class="figs__third"><a href="link_step_response.png" target="_blank" rel="noopener"><img src="link_step_response.png" alt="Four plots over time: compression, position, velocity and acceleration of the arm and the chassis" width="975" height="1425" loading="lazy"></a><figcaption>Step response of the spring and damper model</figcaption></figure>
+        </div>
       </div>
       <div class="card reveal">
         <span class="tag">Published</span>
