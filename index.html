@@ -467,6 +467,22 @@
         <p>I designed all six subsystems in SolidWorks, built the electronics around three servo motors and an ATmega163 microcontroller, and took it from concept to a working prototype.</p>
       </div>
       <div class="card card--wide reveal">
+        <span class="tag">Report and code on GitHub</span>
+        <h3>Robot Localization: Filter, Data and Results</h3>
+        <p>An extended Kalman filter that finds the position of the robot and maps the floor at the same time. In a simulated 5 m drive, the final position error was 0.02 m with the camera and the IMU, and 1.29 m with the IMU alone. <a href="https://github.com/hamidian1211/camera-imu-localization" target="_blank" rel="noopener">Read the report and the code on GitHub</a>.</p>
+        <div class="figs">
+          <figure><a href="localization-room.png" target="_blank" rel="noopener"><img src="localization-room.png" alt="Webots simulation of a room with walls, boxes, cylinders and a small robot, with two camera views" width="1200" height="433" loading="lazy"></a><figcaption>Webots scene with walls, boxes and cylinders</figcaption></figure>
+          <figure><a href="localization-floor.png" target="_blank" rel="noopener"><img src="localization-floor.png" alt="Webots simulation of a blue robot on a checkerboard floor with printed stars, triangles and diamonds" width="812" height="432" loading="lazy"></a><figcaption>Webots scene with a checkerboard floor</figcaption></figure>
+          <figure class="figs__third figs__small"><a href="localization-path.png" target="_blank" rel="noopener"><img src="localization-path.png" alt="Plot of the true path, the path from the IMU only and the path from camera and IMU over a grid of landmarks" width="755" height="567" loading="lazy"></a><figcaption>Short drive: the filter follows the true path</figcaption></figure>
+          <figure class="figs__third figs__small"><a href="localization-error.png" target="_blank" rel="noopener"><img src="localization-error.png" alt="Plot of position error over 10 seconds for the first version, the IMU only and the final version" width="755" height="567" loading="lazy"></a><figcaption>Position error of the first and the final version</figcaption></figure>
+          <figure class="figs__third figs__small"><a href="localization-limits.png" target="_blank" rel="noopener"><img src="localization-limits.png" alt="Two plots: x error and heading error with the 3 sigma limits of the filter" width="755" height="567" loading="lazy"></a><figcaption>Error of the filter with its own limits</figcaption></figure>
+          <figure class="figs__tall"><a href="localization-matching.png" target="_blank" rel="noopener"><img src="localization-matching.png" alt="Two pairs of floor images with matched points, accepted matches in green and rejected matches in red" width="852" height="532" loading="lazy"></a><figcaption>Feature matching between two camera images</figcaption></figure>
+          <figure class="figs__tall"><a href="localization-camera.png" target="_blank" rel="noopener"><img src="localization-camera.png" alt="Six images of the checkerboard floor from the camera of the robot" width="856" height="528" loading="lazy"></a><figcaption>Images from the robot camera</figcaption></figure>
+          <figure class="figs__tall"><a href="localization-webots-log.png" target="_blank" rel="noopener"><img src="localization-webots-log.png" alt="Two plots: the path of the robot in Webots, and the heading change from GPS and from the gyro" width="755" height="567" loading="lazy"></a><figcaption>Webots sensor check: GPS path and gyro</figcaption></figure>
+          <figure class="figs__tall"><a href="localization-long-drive.png" target="_blank" rel="noopener"><img src="localization-long-drive.png" alt="Plot of a 98 meter drive with the true path, the IMU only and camera and IMU" width="755" height="567" loading="lazy"></a><figcaption>Long drive: the error grows outside the area with landmarks</figcaption></figure>
+        </div>
+      </div>
+      <div class="card card--wide reveal">
         <span class="tag">Design and code on GitHub</span>
         <h3>Feeding Machine: Design, Calculations and Firmware</h3>
         <p>The SolidWorks design from the patent application, with the pump, arm, spoon, food tank and cooling box. I also wrote AVR firmware for this design, and Python calculations for the dose, the cooling and the spring joint. <a href="https://github.com/hamidian1211/cp-feeding-machine" target="_blank" rel="noopener">Read the report and the code on GitHub</a>.</p>
